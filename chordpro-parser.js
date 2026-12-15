@@ -34,7 +34,10 @@ class ChordInfo {
     if (reOutput) {
       this.Source = reOutput.shift()
 
-      this.Symbol = reOutput.shift().replace(":", "")
+      // A bracket whose content starts with ":" (optionally preceded by
+      // whitespace) is a chordless comment, e.g. "[ :]" or "[:note]".
+      // Trim the symbol so whitespace before ":" does not become a chord.
+      this.Symbol = reOutput.shift().replace(":", "").trim()
       this.Comment = reOutput.join(" ")
     }
     else {
